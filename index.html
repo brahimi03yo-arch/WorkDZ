@@ -1,159 +1,84 @@
-import os
-import json
-import re
-from flask import Flask, request, jsonify, send_from_directory
-from werkzeug.utils import secure_filename
-from openai import OpenAI
-
-app = Flask(__name__, static_folder=".", static_url_path="")
-app.config["MAX_CONTENT_LENGTH"] = 12 * 1024 * 1024
-
-ALLOWED_EXTENSIONS = {"txt", "md", "pdf", "docx", "pptx", "csv"}
-MODEL = os.getenv("AI_MODEL", "llama-3.3-70b-versatile")
-GROQ_KEY = os.getenv("GROQ_API_KEY", "").strip()
-OPENAI_KEY = os.getenv("OPENAI_API_KEY", "").strip()
-
-def get_client():
-    if GROQ_KEY:
-        return OpenAI(api_key=GROQ_KEY, base_url="https://api.groq.com/openai/v1"), "Groq"
-    if OPENAI_KEY:
-        return OpenAI(api_key=OPENAI_KEY), "OpenAI"
-    return None, None
-
-def extract_file_text(file):
-    filename = secure_filename(file.filename or "uploaded_file")
-    ext = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
-    if ext not in ALLOWED_EXTENSIONS:
-        raise ValueError("صيغة الملف غير مدعومة. استخدم PDF أو DOCX أو PPTX أو TXT أو MD أو CSV.")
-    raw = file.read()
-    if not raw:
-        raise ValueError("الملف فارغ.")
-    if ext in {"txt", "md", "csv"}:
-        for enc in ("utf-8-sig", "utf-8", "cp1256", "latin-1"):
-            try:
-                return raw.decode(enc)
-            except UnicodeDecodeError:
-                continue
-        return raw.decode("utf-8", errors="replace")
-    from io import BytesIO
-    stream = BytesIO(raw)
-    if ext == "pdf":
-        import fitz
-        doc = fitz.open(stream=stream, filetype="pdf")
-        return "\n".join(page.get_text("text") for page in doc)
-    if ext == "docx":
-        from docx import Document
-        doc = Document(stream)
-        parts = [p.text for p in doc.paragraphs if p.text.strip()]
-        for table in doc.tables:
-            for row in table.rows:
-                parts.append(" | ".join(cell.text for cell in row.cells))
-        return "\n".join(parts)
-    if ext == "pptx":
-        from pptx import Presentation
-        prs = Presentation(stream)
-        parts = []
-        for slide in prs.slides:
-            for shape in slide.shapes:
-                if hasattr(shape, "text") and shape.text.strip():
-                    parts.append(shape.text)
-        return "\n".join(parts)
-    raise ValueError("تعذر قراءة هذا الملف.")
-
-def parse_json_response(content):
-    content = content.strip()
-    content = re.sub(r"^```(?:json)?\s*", "", content)
-    content = re.sub(r"\s*```$", "", content)
-    try:
-        return json.loads(content)
-    except json.JSONDecodeError:
-        match = re.search(r"\{.*\}", content, flags=re.S)
-        if match:
-            return json.loads(match.group(0))
-        raise ValueError("أعاد مزود الذكاء الاصطناعي نتيجة غير مفهومة. أعد المحاولة.")
-
-def generate_study(text):
-    client, provider = get_client()
-    if not client:
-        raise RuntimeError("مفتاح API غير مضبوط. أضف GROQ_API_KEY في Environment داخل Render.")
-    system_prompt = """
-أنت أستاذ جامعي متخصص في التلخيص وتقنيات الحفظ. أجب باللغة العربية الواضحة.
-اعتمد حصرا على محتوى الدرس، ولا تخترع معلومات. إذا كانت معلومة غير موجودة فلا تضفها.
-أعد JSON صالحا فقط دون Markdown وبه المفاتيح التالية:
-{
- "title":"عنوان مناسب",
- "summary":"ملخص منظم ومفهوم مع الحفاظ على الأفكار الأساسية",
- "memory_plan":["خطوات عملية متدرجة لحفظ الدرس"],
- "flashcards":[{"question":"سؤال قصير","answer":"جواب دقيق"}],
- "quiz":[{"question":"سؤال اختيار متعدد","options":["أ","ب","ج","د"],"answer":"الإجابة الصحيحة","explanation":"تفسير مختصر"}],
- "key_terms":[{"term":"المصطلح","definition":"تعريفه كما يفهم من الدرس"}]
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ذاكرتي | الحفظ الذكي</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#202938;font-family:Tahoma,Arial,sans-serif}
+header{background:#243447;color:white;padding:16px;text-align:center;font-weight:bold}
+header small{display:block;font-weight:normal;margin-top:5px;color:#d7e1ea}
+main{max-width:850px;margin:24px auto;padding:0 14px}
+.panel{background:white;border:1px solid #e1e6eb;border-radius:14px;padding:18px;margin-bottom:16px}
+h2{font-size:19px;margin:0 0 12px}textarea{width:100%;min-height:170px;resize:vertical;padding:13px;border:1px solid #cbd3dc;border-radius:9px;font:16px Tahoma;line-height:1.8}
+input[type=file],input[type=text]{width:100%;padding:11px;border:1px solid #cbd3dc;border-radius:9px;margin-top:10px;font:15px Tahoma}
+button{background:#2463a6;color:white;border:0;border-radius:9px;padding:12px 20px;font: bold 15px Tahoma;cursor:pointer;margin-top:12px}
+button:disabled{opacity:.55;cursor:wait}.muted{color:#667085;font-size:13px}.hidden{display:none}
+#summary{white-space:pre-wrap;line-height:1.9}#question{font-size:18px;line-height:1.8;font-weight:bold}
+#feedback{line-height:1.8;background:#f1f6fb;border-radius:9px;padding:12px;margin-top:12px;white-space:pre-wrap}
+.options{display:grid;gap:8px;margin-top:12px}.option{background:#eef3f8;color:#243447;text-align:right;border:1px solid #d8e1ea}
+#status{margin-top:10px;color:#9b3b28;white-space:pre-wrap}
+footer{text-align:center;color:#718096;font-size:12px;padding:18px}
+</style>
+</head>
+<body>
+<header>ذاكرتي <small>برمجة وتطوير براهيمي يوسف</small></header>
+<main>
+<section class="panel">
+<h2>أدخل المحاضرة أو ارفع ملفًا</h2>
+<textarea id="lesson" placeholder="الصق نص المحاضرة هنا..."></textarea>
+<input id="file" type="file" accept=".txt,.md,.pdf,.docx,.pptx">
+<button id="start" onclick="startStudy()">أنشئ الملخص وابدأ الحفظ</button>
+<div class="muted">يدعم النص وملفات TXT وPDF وWord وPowerPoint.</div>
+<div id="status"></div>
+</section>
+<section id="result" class="panel hidden">
+<h2>ملخص المحاضرة</h2>
+<div id="summary"></div>
+</section>
+<section id="quiz" class="panel hidden">
+<h2>بطاقة الحفظ الذكية</h2>
+<div id="progress" class="muted"></div>
+<div id="question"></div>
+<div id="options" class="options"></div>
+<input id="answer" type="text" placeholder="اكتب إجابتك هنا...">
+<button id="send" onclick="sendAnswer()">تحقق وانتقل للسؤال التالي</button>
+<div id="feedback" class="hidden"></div>
+</section>
+</main>
+<footer>ذاكرتي — تعلم، استرجع، وراجع</footer>
+<script>
+let lessonText="", history=[], currentQuestion=null, busy=false;
+const $=id=>document.getElementById(id);
+async function startStudy(){
+ const text=$("lesson").value.trim(), file=$("file").files[0];
+ if(!text&&!file){$("status").textContent="أدخل نص المحاضرة أو اختر ملفًا أولًا.";return;}
+ $("start").disabled=true;$("status").textContent="جارٍ إعداد الملخص وبطاقات الحفظ...";
+ try{
+  const fd=new FormData();fd.append("text",text);if(file)fd.append("file",file);
+  const r=await fetch("/api/study",{method:"POST",body:fd});const d=await r.json();
+  if(!r.ok||!d.ok)throw new Error(d.error||"تعذر تحليل المحاضرة");
+  lessonText=d.lesson;$("summary").textContent=d.summary;$("result").classList.remove("hidden");
+  history=[];showQuestion(d.question);$("quiz").classList.remove("hidden");$("feedback").classList.add("hidden");
+  $("status").textContent="";$("answer").value="";
+ }catch(e){$("status").textContent=e.message;}finally{$("start").disabled=false;}
 }
-اجعل الملخص شاملا دون حشو. أنشئ 8 إلى 15 بطاقة حفظ، و5 إلى 10 أسئلة اختبار، و5 إلى 12 مصطلحا حسب طول الدرس.
-خطة الحفظ يجب أن تتضمن الفهم، التقسيم، الاسترجاع النشط، التكرار المتباعد، والمراجعة الذاتية عند ملاءمتها.
-"""
-    response = client.chat.completions.create(
-        model=MODEL,
-        temperature=0.25,
-        response_format={"type": "json_object"},
-        messages=[
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": "حلل هذا الدرس وأنشئ أدوات المراجعة المطلوبة:\n\n" + text[:45000]}
-        ],
-        max_tokens=6500,
-    )
-    data = parse_json_response(response.choices[0].message.content or "")
-    for key, default in (("title", "مراجعة الدرس"), ("summary", ""), ("memory_plan", []),
-                         ("flashcards", []), ("quiz", []), ("key_terms", [])):
-        data.setdefault(key, default)
-    data["_provider"] = provider
-    data["_model"] = MODEL
-    return data
-
-@app.get("/")
-def home():
-    return send_from_directory(".", "index.html")
-
-@app.get("/api/health")
-def health():
-    client, provider = get_client()
-    return jsonify({
-        "ok": True,
-        "ai_configured": bool(client),
-        "provider": provider,
-        "model": MODEL if client else None
-    })
-
-@app.post("/api/study")
-def study():
-    try:
-        text = (request.form.get("text") or "").strip()
-        uploaded = request.files.get("file")
-        if uploaded and uploaded.filename:
-            extracted = extract_file_text(uploaded).strip()
-            text = (text + "\n\n" + extracted).strip() if text else extracted
-        if not text:
-            return jsonify(ok=False, error="لم يتم العثور على نص. الصق الدرس أو ارفع ملفا يحتوي على نص."), 400
-        if len(text) < 40:
-            return jsonify(ok=False, error="النص قصير جدا. أدخل محتوى أكبر حتى يكون التحليل مفيدا."), 400
-        result = generate_study(text)
-        return jsonify(ok=True, study=result)
-    except ValueError as e:
-        return jsonify(ok=False, error=str(e)), 400
-    except Exception as e:
-        message = str(e)
-        # لا نعرض تفاصيل الأسرار أو بيانات الاتصال للمستخدم
-        if "401" in message or "authentication" in message.lower() or "api key" in message.lower():
-            message = "فشل التحقق من مفتاح API. راجع قيمة GROQ_API_KEY في Render، ولا ترسل المفتاح في المحادثة."
-        elif "model" in message.lower() and ("not found" in message.lower() or "decommission" in message.lower()):
-            message = "النموذج المحدد غير متاح لدى المزود. غيّر AI_MODEL في Render إلى نموذج Groq متاح."
-        elif "429" in message or "rate limit" in message.lower():
-            message = "تم تجاوز حد الطلبات مؤقتا لدى المزود. انتظر قليلا ثم أعد المحاولة."
-        app.logger.exception("Study request failed")
-        return jsonify(ok=False, error=message or "حدث خطأ غير متوقع."), 500
-
-@app.errorhandler(413)
-def too_large(_):
-    return jsonify(ok=False, error="حجم الطلب أكبر من الحد المسموح (12 ميغابايت)."), 413
-
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=int(os.getenv("PORT", "5000")))
+function showQuestion(q){
+ currentQuestion=q;$("question").textContent=q.question;$("progress").textContent="السؤال "+(history.length+1);
+ $("options").innerHTML="";
+ (q.options||[]).forEach(opt=>{let b=document.createElement("button");b.className="option";b.textContent=opt;b.onclick=()=>{$("answer").value=opt;};$("options").appendChild(b);});
+}
+async function sendAnswer(){
+ if(busy||!currentQuestion)return;
+ const answer=$("answer").value.trim();if(!answer){$("feedback").textContent="اكتب إجابتك أو اختر اقتراحًا."; $("feedback").classList.remove("hidden");return;}
+ busy=true;$("send").disabled=true;$("feedback").classList.remove("hidden");$("feedback").textContent="جارٍ تقييم إجابتك وإعداد سؤال جديد...";
+ try{
+  const r=await fetch("/api/answer",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lesson:lessonText,question:currentQuestion.question,options:currentQuestion.options||[],answer,history})});
+  const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||"تعذر تقييم الإجابة");
+  history.push({question:currentQuestion.question,answer,correct:d.correct,feedback:d.feedback});
+  $("feedback").textContent=(d.correct?"إجابة صحيحة. ":"تحتاج إلى مراجعة. ")+d.feedback+(d.tip?"\nاقتراح: "+d.tip:"");
+  showQuestion(d.next_question);$("answer").value="";
+ }catch(e){$("feedback").textContent=e.message;}finally{busy=false;$("send").disabled=false;}
+}
+</script>
+</body></html>
