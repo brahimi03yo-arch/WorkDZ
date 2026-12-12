@@ -3,174 +3,81 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ذاكرتي | مساعد الحفظ الجامعي</title>
+<meta name="theme-color" content="#172554">
+<title>ذاكرتي | التلخيص والحفظ</title>
 <style>
-:root{--bg:#f4f6fb;--panel:#fff;--ink:#172033;--muted:#687386;--primary:#3157d5;--primary2:#203eaa;--line:#e5e9f2;--soft:#edf1ff;--good:#16834a;--bad:#c43d45}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
-.ticker{position:sticky;top:0;z-index:20;background:#111d42;color:#fff;overflow:hidden;white-space:nowrap;border-bottom:3px solid #e2b64b}
-.ticker-track{display:inline-flex;align-items:center;gap:55px;min-width:max-content;padding:9px 0;animation:move 22s linear infinite;font-weight:700}
-.ticker-track span{padding-inline:20px}.ticker-track b{color:#ffd76b}
-@keyframes move{from{transform:translateX(0)}to{transform:translateX(50%)}}
-header{background:linear-gradient(135deg,#172653,#3157d5);color:white;padding:28px 18px 36px}
-.head{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
-h1{margin:0;font-size:clamp(25px,4vw,38px)}header p{margin:8px 0 0;color:#e3eaff}
-.pill{background:#ffffff20;border:1px solid #ffffff40;border-radius:30px;padding:8px 14px;font-size:13px}
-main{max-width:1150px;margin:24px auto;padding:0 16px 50px}
-.layout{display:grid;grid-template-columns: minmax(0,1.4fr) minmax(280px,.8fr);gap:18px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 24px #19284b0a;margin-bottom:18px}
-.panel h2{font-size:20px;margin:0 0 14px}.muted{color:var(--muted);font-size:14px}
-label{display:block;font-weight:700;margin:12px 0 6px}
-input[type=text],textarea,select{width:100%;padding:12px 13px;border:1px solid #d9deea;border-radius:11px;background:#fff;font:inherit;color:var(--ink)}
-textarea{min-height:180px;resize:vertical}
-input[type=file]{width:100%;padding:12px;border:1px dashed #b9c4df;border-radius:12px;background:#f9faff}
-button{font:inherit;border:0;border-radius:11px;padding:11px 17px;cursor:pointer;font-weight:700}
-.primary{background:var(--primary);color:white}.primary:hover{background:var(--primary2)}
-.secondary{background:var(--soft);color:#203eaa}.ghost{background:#f0f2f7;color:#364154}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
-.status{margin-top:12px;padding:10px 12px;background:#f4f6fb;border-radius:10px;color:var(--muted);font-size:14px;white-space:pre-wrap}
-.status.error{background:#fff0f0;color:#a52832}.status.ok{background:#eaf8ef;color:#14683d}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.tab{background:#eef1f7;color:#34405a}.tab.active{background:#253f9d;color:white}
-.result-section{display:none}.result-section.active{display:block}
-ul.points{padding-right:22px}.points li{margin:8px 0}
-.flashcard{border:1px solid #dce3f3;border-radius:16px;background:linear-gradient(145deg,#fff,#f5f7ff);padding:25px;text-align:center;min-height:170px;display:flex;flex-direction:column;justify-content:center;cursor:pointer}
-.flashcard .hint{font-size:12px;color:var(--muted);margin-bottom:8px}.flashcard .face{font-size:20px;font-weight:700}
-.flash-actions{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}
-.progress{height:9px;background:#edf0f6;border-radius:10px;overflow:hidden}.progress>div{height:100%;background:#3157d5;width:0%;transition:width .2s}
-.quiz-item{border:1px solid var(--line);border-radius:13px;padding:14px;margin:12px 0}
-.option{display:block;margin:8px 0;padding:9px 11px;border-radius:9px;background:#f6f7fb;cursor:pointer}
-.option input{margin-left:8px}.correct{color:var(--good);font-weight:700}.wrong{color:var(--bad);font-weight:700}
-.stat{background:#f5f7fc;border-radius:13px;padding:13px;text-align:center}.stat strong{font-size:23px;display:block;color:#2446b4}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-footer{text-align:center;color:var(--muted);padding:25px 12px;font-size:13px}
-.small{font-size:12px;color:var(--muted)}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.panel{padding:16px}.stats{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.actions button{flex:1}}
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#667085;--primary:#3157c8;--line:#e5e9f2;--soft:#edf2ff;--green:#13845b;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.top{background:linear-gradient(120deg,#172554,#3157c8);color:white;padding:18px 5%;box-shadow:0 5px 20px #17255422}
+.brand{font-size:25px;font-weight:800}.ticker{overflow:hidden;white-space:nowrap;border-top:1px solid #ffffff35;margin-top:8px;padding-top:5px;color:#dce6ff}
+.ticker span{display:inline-block;min-width:100%;animation:move 17s linear infinite}@keyframes move{to{transform:translateX(-100%)}}
+.wrap{max-width:1100px;margin:25px auto;padding:0 16px}.hero{margin-bottom:18px}.hero h1{font-size:25px;margin:0 0 5px}.muted{color:var(--muted);font-size:14px}
+.layout{display:grid;grid-template-columns: minmax(0,1fr) 300px;gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 5px 22px #1b2a4a08;margin-bottom:16px}
+label{display:block;font-weight:700;margin:9px 0 5px}input,textarea{width:100%;padding:12px;border:1px solid #d7ddea;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:220px;resize:vertical}
+button{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--primary);color:#fff}button:disabled{opacity:.55;cursor:wait}.secondary{background:var(--soft);color:var(--primary)}.danger{background:#fff0ef;color:var(--red)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.status{padding:10px 12px;border-radius:10px;background:#f0f4ff;color:#28469e;margin-top:12px;display:none}.status.error{background:#fff0ef;color:var(--red)}.status.ok{background:#eaf8f1;color:var(--green)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab{background:#eef1f7;color:#344054}.tab.active{background:var(--primary);color:white}
+.result{display:none}.result h2{font-size:20px;margin:4px 0 12px}.content{white-space:pre-wrap}.points{padding-right:22px}.points li{margin:7px 0}.flash{background:#f8faff;border:1px solid var(--line);border-radius:13px;padding:16px;margin:10px 0}.flash .answer{display:none;background:#eaf8f1;padding:10px;border-radius:9px;margin-top:10px}.term{border-bottom:1px solid var(--line);padding:10px 0}.question{padding:14px 0;border-bottom:1px solid var(--line)}.option{display:block;background:#f6f7fb;color:#283247;text-align:right;width:100%;margin:7px 0;font-weight:400}.option.chosen{outline:2px solid var(--primary)}.small{font-size:12px;color:var(--muted)}.side h3{margin-top:0}.stat{background:#f7f8fc;padding:12px;border-radius:11px;margin:9px 0}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{order:2}.brand{font-size:21px}.card{padding:15px}}
 </style>
 </head>
 <body>
-<div class="ticker" aria-label="حقوق تطوير البرنامج"><div class="ticker-track">
-<span>✦ <b>برمجة وتطوير براهيمي يوسف</b> ✦ مساعد الحفظ الجامعي</span>
-<span>✦ <b>برمجة وتطوير براهيمي يوسف</b> ✦ ذاكر بذكاء وتقدّم بثبات</span>
-<span>✦ <b>برمجة وتطوير براهيمي يوسف</b> ✦ مساعد الحفظ الجامعي</span>
-</div></div>
-<header><div class="head">
-<div><h1>ذاكرتي 📚</h1><p>مساعدك الذكي لتلخيص الدروس وحفظها واختبار معلوماتك</p></div>
-<div class="pill">يعمل بالعربية • جميع التخصصات</div>
-</div></header>
-<main>
-<div class="layout">
-<div>
-<section class="panel">
-<h2>1. أضف محاضرتك</h2>
-<p class="muted">ارفع ملفًا أو الصق نص المحاضرة. الأنواع المدعومة: PDF وDOCX وPPTX وTXT.</p>
-<label for="studyTitle">عنوان الدرس (اختياري)</label>
-<input id="studyTitle" type="text" placeholder="مثال: خصائص التكوين">
-<label for="studyFile">اختر ملف المحاضرة</label>
-<input id="studyFile" type="file" accept=".pdf,.docx,.pptx,.txt">
-<label for="studyText">أو الصق نص الدرس هنا</label>
-<textarea id="studyText" placeholder="الصق محتوى المحاضرة هنا..."></textarea>
-<div class="actions">
-<button class="primary" id="analyzeBtn" onclick="analyzeLesson()">حلّل الدرس وأنشئ مواد الحفظ</button>
-<button class="ghost" onclick="clearInput()">مسح المدخلات</button>
-</div>
-<div id="status" class="status">أضف نصًا أو ملفًا ثم اضغط على زر التحليل.</div>
-</section>
-<section class="panel" id="resultsPanel" style="display:none">
-<h2 id="resultTitle">مواد المراجعة</h2>
-<div class="tabs">
-<button class="tab active" data-tab="summary" onclick="showTab('summary')">الملخص</button>
-<button class="tab" data-tab="cards" onclick="showTab('cards')">بطاقات الحفظ</button>
-<button class="tab" data-tab="quiz" onclick="showTab('quiz')">اختبار</button>
-<button class="tab" data-tab="terms" onclick="showTab('terms')">المفاهيم</button>
-</div>
-<div id="summary" class="result-section active"></div>
-<div id="cards" class="result-section"></div>
-<div id="quiz" class="result-section"></div>
-<div id="terms" class="result-section"></div>
-</section>
-</div>
-<aside>
-<section class="panel">
-<h2>تقدّم المراجعة</h2>
-<div class="stats">
-<div class="stat"><strong id="statCards">0</strong><span class="small">بطاقة</span></div>
-<div class="stat"><strong id="statKnown">0</strong><span class="small">محفوظة</span></div>
-<div class="stat"><strong id="statScore">—</strong><span class="small">آخر نتيجة</span></div>
-</div>
-<label>نسبة حفظ البطاقات</label>
-<div class="progress"><div id="progressBar"></div></div>
-<p id="progressText" class="muted">ابدأ المراجعة لتسجيل تقدمك.</p>
-</section>
-<section class="panel">
-<h2>طريقة الاستخدام</h2>
-<ol class="muted">
-<li>ارفع المحاضرة أو الصق نصها.</li>
-<li>اضغط «حلّل الدرس».</li>
-<li>اقرأ الملخص ثم اختبر نفسك بالبطاقات.</li>
-<li>علّم البطاقة «أعرفها» أو «أحتاج مراجعة».</li>
-<li>أجب عن الاختبار لمعرفة مستواك.</li>
-</ol>
-</section>
-<section class="panel">
-<h2>حفظ بياناتك</h2>
-<p class="muted">يحفظ المتصفح آخر درس ونتائج المراجعة على هذا الجهاز.</p>
-<div class="actions"><button class="secondary" onclick="exportStudy()">تصدير المراجعة JSON</button><button class="ghost" onclick="clearProgress()">مسح التقدم</button></div>
-</section>
-</aside>
-</div>
+<header class="top">
+ <div class="brand">ذاكرتي 📚</div>
+ <div>من المحاضرة إلى مراجعة منظمة وبطاقات للحفظ واختبار ذاتي</div>
+ <div class="ticker"><span>برمجة وتطوير براهيمي يوسف　✦　برمجة وتطوير براهيمي يوسف　✦　برمجة وتطوير براهيمي يوسف　✦</span></div>
+</header>
+<main class="wrap">
+ <section class="hero"><h1>منصة التلخيص والحفظ الذكي</h1><div class="muted">أدخل نص المحاضرة أو ارفع ملفًا، وسيقوم الخادم بتحليله عبر مزود الذكاء الاصطناعي المضبوط في Render.</div></section>
+ <div class="layout">
+  <section>
+   <div class="card">
+    <label for="title">عنوان المحاضرة</label><input id="title" placeholder="مثال: مبادئ التنظيم">
+    <label for="text">نص المحاضرة</label><textarea id="text" placeholder="الصق نص المحاضرة هنا... (80 حرفًا على الأقل)"></textarea>
+    <label for="file">أو ارفع ملفًا (PDF / DOCX / PPTX / TXT)</label><input id="file" type="file" accept=".pdf,.docx,.pptx,.txt,.md,.csv">
+    <div class="actions"><button id="analyze">حلّل وأنشئ بطاقة المراجعة</button><button class="secondary" id="restore">استرجاع آخر مدخلات</button><button class="danger" id="clear">مسح</button></div>
+    <div id="status" class="status" role="status"></div>
+    <div class="small">يُحفظ النص محليًا في هذا المتصفح تلقائيًا. لا تضع مفتاح API في هذه الصفحة.</div>
+   </div>
+   <div id="result" class="card result">
+    <h2 id="resultTitle">نتيجة المراجعة</h2>
+    <div class="tabs" id="tabs">
+     <button class="tab active" data-tab="summary">الملخص</button><button class="tab" data-tab="points">الأفكار الأساسية</button><button class="tab" data-tab="plan">خطة الحفظ</button><button class="tab" data-tab="cards">بطاقات الحفظ</button><button class="tab" data-tab="quiz">اختبر نفسك</button><button class="tab" data-tab="terms">المصطلحات</button>
+    </div>
+    <div id="panel"></div>
+   </div>
+  </section>
+  <aside class="side">
+   <div class="card"><h3>حالة الاتصال</h3><div id="health" class="stat">جارٍ فحص الخادم...</div><div class="muted">يجب أن يكون app.py منشورًا على Render، وأن يحتوي Environment على المفتاح GROQ_API_KEY.</div></div>
+   <div class="card"><h3>طريقة الاستخدام</h3><ol class="points"><li>أدخل عنوان المحاضرة.</li><li>الصق النص أو اختر ملفًا.</li><li>اضغط «حلّل» وانتظر النتيجة.</li><li>راجع الملخص ثم تدرب بالبطاقات والاختبار.</li></ol></div>
+  </aside>
+ </div>
 </main>
-<footer>ذاكرتي — برمجة وتطوير براهيمي يوسف</footer>
 <script>
-let studyData=null, cardIndex=0, showingBack=false, knownSet=new Set(), quizAnswers={};
 const $=id=>document.getElementById(id);
-function setStatus(msg,type=''){ $('status').textContent=msg; $('status').className='status '+type; }
-function clearInput(){ $('studyTitle').value='';$('studyFile').value='';$('studyText').value='';setStatus('تم مسح المدخلات.');}
-async function analyzeLesson(){
- const file=$('studyFile').files[0], text=$('studyText').value.trim(), title=$('studyTitle').value.trim();
- if(!file&&!text){setStatus('أضف ملفًا أو الصق نص المحاضرة أولًا.','error');return;}
- const btn=$('analyzeBtn');btn.disabled=true;btn.textContent='جارٍ تحليل المحاضرة...';setStatus('يتم استخراج النص وإرساله للتحليل. قد يستغرق ذلك بعض الوقت.');
- try{
-  const fd=new FormData();if(file)fd.append('file',file);if(text)fd.append('text',text);if(title)fd.append('title',title);
-  const res=await fetch('/api/study',{method:'POST',body:fd});
-  const data=await res.json();if(!res.ok||!data.ok)throw new Error(data.error||'تعذر تحليل الدرس.');
-  studyData=data.study;cardIndex=0;showingBack=false;knownSet=new Set();quizAnswers={};
-  renderStudy();$('resultsPanel').style.display='block';setStatus('اكتمل التحليل بنجاح. يمكنك البدء بالحفظ الآن.','ok');
-  $('resultTitle').textContent=studyData.title||'مواد المراجعة';showTab('summary');
-  localStorage.setItem('myStudyData',JSON.stringify(studyData));
- }catch(e){setStatus(e.message+' تأكد من تشغيل الخادم وإضافة مفتاح الذكاء الاصطناعي.','error');}
- finally{btn.disabled=false;btn.textContent='حلّل الدرس وأنشئ مواد الحفظ';}
+let studyData=null, currentTab="summary", quizAnswers={};
+function showStatus(message,type=""){const el=$("status");el.textContent=message;el.className="status "+type;el.style.display="block";}
+function saveInputs(){try{localStorage.setItem("zakirati_title",$("title").value);localStorage.setItem("zakirati_text",$("text").value);}catch(e){}}
+$("title").addEventListener("input",saveInputs);$("text").addEventListener("input",saveInputs);
+$("restore").onclick=()=>{$("title").value=localStorage.getItem("zakirati_title")||"";$("text").value=localStorage.getItem("zakirati_text")||"";showStatus("تم استرجاع آخر مدخلات محفوظة.","ok");};
+$("clear").onclick=()=>{if(confirm("هل تريد مسح العنوان والنص والملف؟")){$("title").value="";$("text").value="";$("file").value="";saveInputs();showStatus("تم مسح المدخلات.");}};
+async function checkHealth(){try{const r=await fetch("/api/health");const d=await r.json();$("health").textContent=d.ai_configured?(("متصل — "+(d.provider||"مزود AI"))+(d.model?" | "+d.model:"")):"الخادم يعمل لكن مفتاح AI غير مضبوط في Render";$("health").style.color=d.ai_configured?"#13845b":"#c0392b";}catch(e){$("health").textContent="تعذر الاتصال بالخادم. افتح التطبيق من رابط Render."; $("health").style.color="#c0392b";}}
+checkHealth();
+$("analyze").onclick=async()=>{const text=$("text").value.trim(),file=$("file").files[0];if(text.length<80&&!file){showStatus("أدخل نصًا لا يقل عن 80 حرفًا أو ارفع ملفًا.","error");return;}saveInputs();const btn=$("analyze");btn.disabled=true;btn.textContent="جارٍ التحليل...";showStatus("يتم إرسال المحاضرة إلى الخادم لتحليلها. قد يستغرق ذلك بعض الوقت.");try{const fd=new FormData();fd.append("title",$("title").value.trim());fd.append("text",text);if(file)fd.append("file",file);const response=await fetch("/api/study",{method:"POST",body:fd});const raw=await response.text();let data;try{data=JSON.parse(raw);}catch(e){throw new Error("استجابة الخادم ليست JSON. راجع Runtime Logs في Render وتأكد من نشر app.py الصحيح.");}if(!response.ok||data.ok===false)throw new Error(data.error||("فشل الطلب ("+response.status+")"));studyData=data.study||data;if(!studyData.summary&&!studyData.flashcards?.length&&!studyData.key_points?.length)throw new Error("وصل رد فارغ من نموذج الذكاء الاصطناعي.");quizAnswers={};$("result").style.display="block";$("resultTitle").textContent=studyData.title||$("title").value||"نتيجة المراجعة";renderTab("summary");showStatus("اكتمل التحليل بنجاح. يمكنك الآن البدء بالمراجعة.","ok");$("result").scrollIntoView({behavior:"smooth",block:"start"});}catch(e){showStatus(e.message||"حدث خطأ غير معروف.","error");}finally{btn.disabled=false;btn.textContent="حلّل وأنشئ بطاقة المراجعة";}};
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;renderTab(b.dataset.tab);});
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderTab(tab){currentTab=tab;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));const p=$("panel");if(!studyData){p.textContent="لا توجد نتيجة بعد.";return;}
+if(tab==="summary")p.innerHTML=`<h2>الملخص</h2><div class="content">${esc(studyData.summary||"لم يُنشأ ملخص.")}</div>`;
+if(tab==="points")p.innerHTML=`<h2>الأفكار الأساسية</h2><ul class="points">${(studyData.key_points||[]).map(x=>`<li>${esc(x)}</li>`).join("")||"<li>لا توجد نقاط.</li>"}</ul>`;
+if(tab==="plan")p.innerHTML=`<h2>خطة الحفظ والمراجعة</h2><div class="content">${esc(studyData.study_plan||"لا توجد خطة.")}</div>`;
+if(tab==="cards")p.innerHTML=`<h2>بطاقات الحفظ</h2>${(studyData.flashcards||[]).map((c,i)=>`<div class="flash"><b>س${i+1}: ${esc(c.front)}</b><div class="answer" id="ans${i}">${esc(c.back)}</div><div class="actions"><button class="secondary" onclick="toggleAnswer(${i})">إظهار / إخفاء الإجابة</button></div></div>`).join("")||"لا توجد بطاقات."}`;
+if(tab==="quiz")renderQuiz(p);
+if(tab==="terms")p.innerHTML=`<h2>المصطلحات</h2>${(studyData.terms||[]).map(t=>`<div class="term"><b>${esc(t.term)}</b><div>${esc(t.definition)}</div></div>`).join("")||"لا توجد مصطلحات."}`;
 }
-function showTab(id){document.querySelectorAll('.result-section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function renderStudy(){
- const d=studyData;
- $('summary').innerHTML=`<h3>الملخص</h3><p>${esc(d.summary).replace(/\n/g,'<br>')}</p><h3>أهم النقاط</h3><ul class="points">${(d.key_points||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>خطة سريعة للحفظ</h3><p>${esc(d.study_plan||'اقرأ الملخص، استرجع النقاط من الذاكرة، ثم أجب عن الاختبار.')}</p>`;
- renderCard();renderQuiz();renderTerms();updateStats();
-}
-function renderCard(){
- const arr=studyData?.flashcards||[];
- if(!arr.length){$('cards').innerHTML='<p>لم يتم إنشاء بطاقات لهذا الدرس.</p>';return;}
- const c=arr[cardIndex];$('cards').innerHTML=`<p class="muted">البطاقة ${cardIndex+1} من ${arr.length}</p><div class="flashcard" onclick="flipCard()"><div class="hint">${showingBack?'الإجابة':'اضغط لإظهار الإجابة'}</div><div class="face">${esc(showingBack?c.back:c.front)}</div></div><div class="flash-actions"><button class="ghost" onclick="prevCard()">السابق</button><button class="secondary" onclick="flipCard()">إظهار الإجابة</button><button class="ghost" onclick="nextCard()">التالي</button></div><div class="flash-actions"><button class="primary" onclick="markKnown(true)">✓ أعرفها</button><button class="ghost" onclick="markKnown(false)">× أحتاج مراجعة</button></div>`;
-}
-function flipCard(){showingBack=!showingBack;renderCard();}
-function nextCard(){cardIndex=(cardIndex+1)%(studyData.flashcards.length);showingBack=false;renderCard();}
-function prevCard(){cardIndex=(cardIndex-1+studyData.flashcards.length)%studyData.flashcards.length;showingBack=false;renderCard();}
-function markKnown(v){if(v)knownSet.add(cardIndex);else knownSet.delete(cardIndex);updateStats();nextCard();}
-function renderQuiz(){
- const q=studyData.quiz||[];if(!q.length){$('quiz').innerHTML='<p>لا توجد أسئلة اختبار.</p>';return;}
- $('quiz').innerHTML=`<p class="muted">اختر إجابة واحدة لكل سؤال، ثم اضغط تصحيح.</p>`+q.map((item,i)=>`<div class="quiz-item"><b>${i+1}. ${esc(item.question)}</b>${(item.options||[]).map((op,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}" onchange="quizAnswers[${i}]=${j}"> ${esc(op)}</label>`).join('')}<div id="feedback${i}" class="small"></div></div>`).join('')+`<button class="primary" onclick="gradeQuiz()">تصحيح الاختبار</button><div id="quizResult" class="status"></div>`;
-}
-function gradeQuiz(){
- let score=0;const q=studyData.quiz||[];
- q.forEach((item,i)=>{const fb=$('feedback'+i);if(quizAnswers[i]===Number(item.answer_index)){score++;fb.innerHTML='<span class="correct">إجابة صحيحة ✓</span>';}else{fb.innerHTML=`<span class="wrong">الإجابة الصحيحة: ${esc(item.options?.[Number(item.answer_index)]||'')}</span>`;}if(item.explanation)fb.innerHTML+=' — '+esc(item.explanation);});
- const pct=q.length?Math.round(score/q.length*100):0;$('quizResult').textContent=`نتيجتك: ${score} من ${q.length} (${pct}%).`;localStorage.setItem('lastQuizScore',pct);updateStats();
-}
-function renderTerms(){const t=studyData.terms||[];$('terms').innerHTML=t.length?t.map(x=>`<div class="quiz-item"><b>${esc(x.term)}</b><p>${esc(x.definition)}</p></div>`).join(''):'<p>لم يتم استخراج مفاهيم إضافية.</p>';}
-function updateStats(){const n=studyData?.flashcards?.length||0;$('statCards').textContent=n;$('statKnown').textContent=knownSet.size;const p=n?Math.round(knownSet.size/n*100):0;$('progressBar').style.width=p+'%';$('progressText').textContent=n?`حفظت ${knownSet.size} من ${n} بطاقة (${p}%).`:'ابدأ المراجعة.';$('statScore').textContent=localStorage.getItem('lastQuizScore')===null?'—':localStorage.getItem('lastQuizScore')+'%';}
-function exportStudy(){if(!studyData){alert('لا توجد مراجعة لتصديرها.');return;}const blob=new Blob([JSON.stringify({study:studyData,known:[...knownSet],score:localStorage.getItem('lastQuizScore')},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-study.json';a.click();URL.revokeObjectURL(a.href);}
-function clearProgress(){if(!confirm('هل تريد مسح الدرس والتقدم المحفوظين على هذا الجهاز؟'))return;localStorage.removeItem('myStudyData');localStorage.removeItem('lastQuizScore');studyData=null;knownSet.clear();$('resultsPanel').style.display='none';updateStats();setStatus('تم مسح بيانات المراجعة.');}
-window.addEventListener('load',()=>{try{const saved=localStorage.getItem('myStudyData');if(saved){studyData=JSON.parse(saved);renderStudy();$('resultsPanel').style.display='block';$('resultTitle').textContent=studyData.title||'مواد المراجعة';}}catch(e){}updateStats();});
+window.toggleAnswer=i=>{const el=$("ans"+i);el.style.display=el.style.display==="block"?"none":"block";};
+function renderQuiz(p){const qs=studyData.quiz||[];if(!qs.length){p.innerHTML="لا توجد أسئلة اختبار.";return;}p.innerHTML="<h2>اختبر نفسك</h2>"+qs.map((q,i)=>`<div class="question"><b>${i+1}. ${esc(q.question)}</b>${(q.options||[]).map((o,j)=>`<button class="option ${quizAnswers[i]===j?"chosen":""}" onclick="chooseAnswer(${i},${j})">${esc(o)}</button>`).join("")}<div id="feedback${i}" class="small"></div></div>`).join("")+`<div class="actions"><button onclick="gradeQuiz()">تصحيح الاختبار</button></div><div id="score" class="stat"></div>`;}
+window.chooseAnswer=(i,j)=>{quizAnswers[i]=j;renderQuiz($("panel"));};
+window.gradeQuiz=()=>{const qs=studyData.quiz||[];let score=0;qs.forEach((q,i)=>{const ok=quizAnswers[i]===Number(q.answer_index);if(ok)score++;const el=$("feedback"+i);el.innerHTML=(ok?"<span style='color:#13845b'>إجابة صحيحة.</span>":"<span style='color:#c0392b'>إجابة غير صحيحة.</span>")+" "+esc(q.explanation||"");});$("score").textContent=`نتيجتك: ${score} من ${qs.length}`;};
 </script>
 </body>
 </html>
