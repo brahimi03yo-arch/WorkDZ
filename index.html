@@ -1,83 +1,266 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#172554">
-<title>ذاكرتي | التلخيص والحفظ</title>
-<style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#667085;--primary:#3157c8;--line:#e5e9f2;--soft:#edf2ff;--green:#13845b;--red:#c0392b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
-.top{background:linear-gradient(120deg,#172554,#3157c8);color:white;padding:18px 5%;box-shadow:0 5px 20px #17255422}
-.brand{font-size:25px;font-weight:800}.ticker{overflow:hidden;white-space:nowrap;border-top:1px solid #ffffff35;margin-top:8px;padding-top:5px;color:#dce6ff}
-.ticker span{display:inline-block;min-width:100%;animation:move 17s linear infinite}@keyframes move{to{transform:translateX(-100%)}}
-.wrap{max-width:1100px;margin:25px auto;padding:0 16px}.hero{margin-bottom:18px}.hero h1{font-size:25px;margin:0 0 5px}.muted{color:var(--muted);font-size:14px}
-.layout{display:grid;grid-template-columns: minmax(0,1fr) 300px;gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 5px 22px #1b2a4a08;margin-bottom:16px}
-label{display:block;font-weight:700;margin:9px 0 5px}input,textarea{width:100%;padding:12px;border:1px solid #d7ddea;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:220px;resize:vertical}
-button{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--primary);color:#fff}button:disabled{opacity:.55;cursor:wait}.secondary{background:var(--soft);color:var(--primary)}.danger{background:#fff0ef;color:var(--red)}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.status{padding:10px 12px;border-radius:10px;background:#f0f4ff;color:#28469e;margin-top:12px;display:none}.status.error{background:#fff0ef;color:var(--red)}.status.ok{background:#eaf8f1;color:var(--green)}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab{background:#eef1f7;color:#344054}.tab.active{background:var(--primary);color:white}
-.result{display:none}.result h2{font-size:20px;margin:4px 0 12px}.content{white-space:pre-wrap}.points{padding-right:22px}.points li{margin:7px 0}.flash{background:#f8faff;border:1px solid var(--line);border-radius:13px;padding:16px;margin:10px 0}.flash .answer{display:none;background:#eaf8f1;padding:10px;border-radius:9px;margin-top:10px}.term{border-bottom:1px solid var(--line);padding:10px 0}.question{padding:14px 0;border-bottom:1px solid var(--line)}.option{display:block;background:#f6f7fb;color:#283247;text-align:right;width:100%;margin:7px 0;font-weight:400}.option.chosen{outline:2px solid var(--primary)}.small{font-size:12px;color:var(--muted)}.side h3{margin-top:0}.stat{background:#f7f8fc;padding:12px;border-radius:11px;margin:9px 0}
-@media(max-width:800px){.layout{grid-template-columns:1fr}.side{order:2}.brand{font-size:21px}.card{padding:15px}}
-</style>
-</head>
-<body>
-<header class="top">
- <div class="brand">ذاكرتي 📚</div>
- <div>من المحاضرة إلى مراجعة منظمة وبطاقات للحفظ واختبار ذاتي</div>
- <div class="ticker"><span>برمجة وتطوير براهيمي يوسف　✦　برمجة وتطوير براهيمي يوسف　✦　برمجة وتطوير براهيمي يوسف　✦</span></div>
-</header>
-<main class="wrap">
- <section class="hero"><h1>منصة التلخيص والحفظ الذكي</h1><div class="muted">أدخل نص المحاضرة أو ارفع ملفًا، وسيقوم الخادم بتحليله عبر مزود الذكاء الاصطناعي المضبوط في Render.</div></section>
- <div class="layout">
-  <section>
-   <div class="card">
-    <label for="title">عنوان المحاضرة</label><input id="title" placeholder="مثال: مبادئ التنظيم">
-    <label for="text">نص المحاضرة</label><textarea id="text" placeholder="الصق نص المحاضرة هنا... (80 حرفًا على الأقل)"></textarea>
-    <label for="file">أو ارفع ملفًا (PDF / DOCX / PPTX / TXT)</label><input id="file" type="file" accept=".pdf,.docx,.pptx,.txt,.md,.csv">
-    <div class="actions"><button id="analyze">حلّل وأنشئ بطاقة المراجعة</button><button class="secondary" id="restore">استرجاع آخر مدخلات</button><button class="danger" id="clear">مسح</button></div>
-    <div id="status" class="status" role="status"></div>
-    <div class="small">يُحفظ النص محليًا في هذا المتصفح تلقائيًا. لا تضع مفتاح API في هذه الصفحة.</div>
-   </div>
-   <div id="result" class="card result">
-    <h2 id="resultTitle">نتيجة المراجعة</h2>
-    <div class="tabs" id="tabs">
-     <button class="tab active" data-tab="summary">الملخص</button><button class="tab" data-tab="points">الأفكار الأساسية</button><button class="tab" data-tab="plan">خطة الحفظ</button><button class="tab" data-tab="cards">بطاقات الحفظ</button><button class="tab" data-tab="quiz">اختبر نفسك</button><button class="tab" data-tab="terms">المصطلحات</button>
-    </div>
-    <div id="panel"></div>
-   </div>
-  </section>
-  <aside class="side">
-   <div class="card"><h3>حالة الاتصال</h3><div id="health" class="stat">جارٍ فحص الخادم...</div><div class="muted">يجب أن يكون app.py منشورًا على Render، وأن يحتوي Environment على المفتاح GROQ_API_KEY.</div></div>
-   <div class="card"><h3>طريقة الاستخدام</h3><ol class="points"><li>أدخل عنوان المحاضرة.</li><li>الصق النص أو اختر ملفًا.</li><li>اضغط «حلّل» وانتظر النتيجة.</li><li>راجع الملخص ثم تدرب بالبطاقات والاختبار.</li></ol></div>
-  </aside>
- </div>
-</main>
-<script>
-const $=id=>document.getElementById(id);
-let studyData=null, currentTab="summary", quizAnswers={};
-function showStatus(message,type=""){const el=$("status");el.textContent=message;el.className="status "+type;el.style.display="block";}
-function saveInputs(){try{localStorage.setItem("zakirati_title",$("title").value);localStorage.setItem("zakirati_text",$("text").value);}catch(e){}}
-$("title").addEventListener("input",saveInputs);$("text").addEventListener("input",saveInputs);
-$("restore").onclick=()=>{$("title").value=localStorage.getItem("zakirati_title")||"";$("text").value=localStorage.getItem("zakirati_text")||"";showStatus("تم استرجاع آخر مدخلات محفوظة.","ok");};
-$("clear").onclick=()=>{if(confirm("هل تريد مسح العنوان والنص والملف؟")){$("title").value="";$("text").value="";$("file").value="";saveInputs();showStatus("تم مسح المدخلات.");}};
-async function checkHealth(){try{const r=await fetch("/api/health");const d=await r.json();$("health").textContent=d.ai_configured?(("متصل — "+(d.provider||"مزود AI"))+(d.model?" | "+d.model:"")):"الخادم يعمل لكن مفتاح AI غير مضبوط في Render";$("health").style.color=d.ai_configured?"#13845b":"#c0392b";}catch(e){$("health").textContent="تعذر الاتصال بالخادم. افتح التطبيق من رابط Render."; $("health").style.color="#c0392b";}}
-checkHealth();
-$("analyze").onclick=async()=>{const text=$("text").value.trim(),file=$("file").files[0];if(text.length<80&&!file){showStatus("أدخل نصًا لا يقل عن 80 حرفًا أو ارفع ملفًا.","error");return;}saveInputs();const btn=$("analyze");btn.disabled=true;btn.textContent="جارٍ التحليل...";showStatus("يتم إرسال المحاضرة إلى الخادم لتحليلها. قد يستغرق ذلك بعض الوقت.");try{const fd=new FormData();fd.append("title",$("title").value.trim());fd.append("text",text);if(file)fd.append("file",file);const response=await fetch("/api/study",{method:"POST",body:fd});const raw=await response.text();let data;try{data=JSON.parse(raw);}catch(e){throw new Error("استجابة الخادم ليست JSON. راجع Runtime Logs في Render وتأكد من نشر app.py الصحيح.");}if(!response.ok||data.ok===false)throw new Error(data.error||("فشل الطلب ("+response.status+")"));studyData=data.study||data;if(!studyData.summary&&!studyData.flashcards?.length&&!studyData.key_points?.length)throw new Error("وصل رد فارغ من نموذج الذكاء الاصطناعي.");quizAnswers={};$("result").style.display="block";$("resultTitle").textContent=studyData.title||$("title").value||"نتيجة المراجعة";renderTab("summary");showStatus("اكتمل التحليل بنجاح. يمكنك الآن البدء بالمراجعة.","ok");$("result").scrollIntoView({behavior:"smooth",block:"start"});}catch(e){showStatus(e.message||"حدث خطأ غير معروف.","error");}finally{btn.disabled=false;btn.textContent="حلّل وأنشئ بطاقة المراجعة";}};
-$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;renderTab(b.dataset.tab);});
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function renderTab(tab){currentTab=tab;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));const p=$("panel");if(!studyData){p.textContent="لا توجد نتيجة بعد.";return;}
-if(tab==="summary")p.innerHTML=`<h2>الملخص</h2><div class="content">${esc(studyData.summary||"لم يُنشأ ملخص.")}</div>`;
-if(tab==="points")p.innerHTML=`<h2>الأفكار الأساسية</h2><ul class="points">${(studyData.key_points||[]).map(x=>`<li>${esc(x)}</li>`).join("")||"<li>لا توجد نقاط.</li>"}</ul>`;
-if(tab==="plan")p.innerHTML=`<h2>خطة الحفظ والمراجعة</h2><div class="content">${esc(studyData.study_plan||"لا توجد خطة.")}</div>`;
-if(tab==="cards")p.innerHTML=`<h2>بطاقات الحفظ</h2>${(studyData.flashcards||[]).map((c,i)=>`<div class="flash"><b>س${i+1}: ${esc(c.front)}</b><div class="answer" id="ans${i}">${esc(c.back)}</div><div class="actions"><button class="secondary" onclick="toggleAnswer(${i})">إظهار / إخفاء الإجابة</button></div></div>`).join("")||"لا توجد بطاقات."}`;
-if(tab==="quiz")renderQuiz(p);
-if(tab==="terms")p.innerHTML=`<h2>المصطلحات</h2>${(studyData.terms||[]).map(t=>`<div class="term"><b>${esc(t.term)}</b><div>${esc(t.definition)}</div></div>`).join("")||"لا توجد مصطلحات."}`;
-}
-window.toggleAnswer=i=>{const el=$("ans"+i);el.style.display=el.style.display==="block"?"none":"block";};
-function renderQuiz(p){const qs=studyData.quiz||[];if(!qs.length){p.innerHTML="لا توجد أسئلة اختبار.";return;}p.innerHTML="<h2>اختبر نفسك</h2>"+qs.map((q,i)=>`<div class="question"><b>${i+1}. ${esc(q.question)}</b>${(q.options||[]).map((o,j)=>`<button class="option ${quizAnswers[i]===j?"chosen":""}" onclick="chooseAnswer(${i},${j})">${esc(o)}</button>`).join("")}<div id="feedback${i}" class="small"></div></div>`).join("")+`<div class="actions"><button onclick="gradeQuiz()">تصحيح الاختبار</button></div><div id="score" class="stat"></div>`;}
-window.chooseAnswer=(i,j)=>{quizAnswers[i]=j;renderQuiz($("panel"));};
-window.gradeQuiz=()=>{const qs=studyData.quiz||[];let score=0;qs.forEach((q,i)=>{const ok=quizAnswers[i]===Number(q.answer_index);if(ok)score++;const el=$("feedback"+i);el.innerHTML=(ok?"<span style='color:#13845b'>إجابة صحيحة.</span>":"<span style='color:#c0392b'>إجابة غير صحيحة.</span>")+" "+esc(q.explanation||"");});$("score").textContent=`نتيجتك: ${score} من ${qs.length}`;};
-</script>
-</body>
-</html>
+import os
+import json
+import logging
+import re
+from io import BytesIO
+
+import fitz
+from docx import Document
+from pptx import Presentation
+from flask import Flask, jsonify, request, send_from_directory
+from openai import OpenAI
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MAX_TEXT_CHARS = 200_000
+
+logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
+logger = logging.getLogger("thakirati")
+
+app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024
+
+
+def json_error(message, status=400):
+    return jsonify({"ok": False, "error": message}), status
+
+
+def get_ai_client():
+    # Groq هو المزود المفضل. المفتاح يُحفظ في Environment على Render فقط.
+    api_key = os.getenv("GROQ_API_KEY") or os.getenv("OPENAI_API_KEY")
+    if not api_key:
+        raise RuntimeError("لم يتم ضبط مفتاح الذكاء الاصطناعي في إعدادات Render.")
+    base_url = os.getenv("AI_BASE_URL")
+    if not base_url and os.getenv("GROQ_API_KEY"):
+        base_url = "https://api.groq.com/openai/v1"
+    kwargs = {"api_key": api_key, "timeout": 150.0, "max_retries": 1}
+    if base_url:
+        kwargs["base_url"] = base_url
+    return OpenAI(**kwargs)
+
+
+def extract_text(uploaded):
+    filename = (uploaded.filename or "").lower()
+    raw = uploaded.read()
+    if not raw:
+        raise ValueError("الملف المرفوع فارغ.")
+    try:
+        if filename.endswith(".pdf"):
+            doc = fitz.open(stream=raw, filetype="pdf")
+            text = "\n".join(page.get_text("text") for page in doc)
+            doc.close()
+            if len(text.strip()) < 40:
+                raise ValueError("لم أجد نصًا قابلًا للاستخراج داخل PDF. إذا كان الملف صورًا ممسوحة ضوئيًا، انسخ النص في الحقل.")
+            return text
+        if filename.endswith(".docx"):
+            doc = Document(BytesIO(raw))
+            parts = [p.text for p in doc.paragraphs if p.text.strip()]
+            for table in doc.tables:
+                for row in table.rows:
+                    parts.append(" | ".join(cell.text for cell in row.cells))
+            return "\n".join(parts)
+        if filename.endswith(".pptx"):
+            prs = Presentation(BytesIO(raw))
+            parts = []
+            for slide in prs.slides:
+                for shape in slide.shapes:
+                    if getattr(shape, "has_text_frame", False) and shape.text.strip():
+                        parts.append(shape.text)
+                    if getattr(shape, "has_table", False):
+                        for row in shape.table.rows:
+                            parts.append(" | ".join(cell.text for cell in row.cells))
+            return "\n".join(parts)
+        if filename.endswith((".txt", ".md", ".csv")):
+            return raw.decode("utf-8-sig", errors="replace")
+        raise ValueError("نوع الملف غير مدعوم. استخدم PDF أو DOCX أو PPTX أو TXT أو MD أو CSV.")
+    except ValueError:
+        raise
+    except Exception as exc:
+        logger.exception("File extraction failed")
+        raise ValueError("تعذر قراءة الملف. تأكد من سلامته.") from exc
+
+
+def parse_json_content(content):
+    if not content or not content.strip():
+        raise ValueError("عاد نموذج الذكاء الاصطناعي بإجابة فارغة. أعد المحاولة أو غيّر AI_MODEL.")
+    cleaned = content.strip()
+    cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned, flags=re.I)
+    cleaned = re.sub(r"\s*```$", "", cleaned)
+    try:
+        data = json.loads(cleaned)
+    except json.JSONDecodeError:
+        start, end = cleaned.find("{"), cleaned.rfind("}")
+        if start < 0 or end <= start:
+            raise ValueError("إجابة الذكاء الاصطناعي ليست بصيغة JSON صالحة.")
+        try:
+            data = json.loads(cleaned[start:end + 1])
+        except json.JSONDecodeError as exc:
+            raise ValueError("تعذر فهم إجابة الذكاء الاصطناعي. أعد المحاولة.") from exc
+    if not isinstance(data, dict):
+        raise ValueError("تنسيق نتيجة التحليل غير صحيح.")
+    return data
+
+
+def normalize_study(data, title):
+    def arr(key):
+        value = data.get(key, [])
+        return value if isinstance(value, list) else []
+
+    cards = []
+    for card in arr("flashcards"):
+        if isinstance(card, dict) and card.get("front") and card.get("back"):
+            cards.append({"front": str(card["front"])[:500], "back": str(card["back"])[:700]})
+
+    quiz = []
+    for item in arr("quiz"):
+        if not isinstance(item, dict):
+            continue
+        options = item.get("options", [])
+        if not isinstance(options, list) or len(options) < 2:
+            continue
+        options = [str(x)[:300] for x in options[:6]]
+        try:
+            answer = int(item.get("answer_index", 0))
+        except (TypeError, ValueError):
+            answer = 0
+        answer = max(0, min(answer, len(options) - 1))
+        if item.get("question"):
+            quiz.append({
+                "question": str(item["question"])[:500],
+                "options": options,
+                "answer_index": answer,
+                "explanation": str(item.get("explanation", ""))[:700]
+            })
+
+    terms = []
+    for term in arr("terms"):
+        if isinstance(term, dict) and term.get("term") and term.get("definition"):
+            terms.append({"term": str(term["term"])[:200], "definition": str(term["definition"])[:700]})
+
+    result = {
+        "title": str(title or data.get("title") or "محاضرة")[:180],
+        "summary": str(data.get("summary", ""))[:12000],
+        "key_points": [str(x)[:700] for x in arr("key_points")[:20]],
+        "study_plan": str(data.get("study_plan", ""))[:2500],
+        "flashcards": cards[:30],
+        "quiz": quiz[:20],
+        "terms": terms[:20]
+    }
+    if not result["summary"] and not result["flashcards"] and not result["key_points"]:
+        raise ValueError("لم ينتج النموذج محتوى دراسيًا كافيًا. أعد المحاولة أو استخدم نموذجًا آخر.")
+    return result
+
+
+def analyze_with_ai(source_text, title):
+    client = get_ai_client()
+    model = os.getenv("AI_MODEL") or (
+        "llama-3.3-70b-versatile" if os.getenv("GROQ_API_KEY") else "gpt-4o-mini"
+    )
+    system = (
+        "أنت أستاذ جامعي متخصص في تقنيات التعلم. حلل النص المقدم فقط ولا تخترع معلومات. "
+        "أجب بالعربية الفصحى، وأعد كائن JSON صالحًا فقط دون Markdown."
+    )
+    prompt = f"""
+عنوان الدرس: {title or 'محاضرة'}
+أنشئ حزمة مراجعة للحفظ من النص التالي، مع الالتزام بمحتواه.
+المفاتيح المطلوبة:
+summary: ملخص مفهوم ومنظم.
+key_points: قائمة من 5 إلى 12 نقطة أساسية.
+study_plan: خطة عملية قصيرة للحفظ والمراجعة.
+flashcards: من 8 إلى 20 بطاقة، كل عنصر يحوي front وback.
+quiz: من 5 إلى 10 أسئلة اختيار متعدد، كل عنصر يحوي question وoptions وanswer_index (رقم يبدأ من صفر) وexplanation.
+terms: من 4 إلى 12 مصطلحًا وتعريفًا.
+اجعل الأسئلة دقيقة، ولا تكرر البطاقات، ووزع مواضع الإجابات الصحيحة.
+النص:
+{source_text[:45000]}
+"""
+    messages = [
+        {"role": "system", "content": system},
+        {"role": "user", "content": prompt}
+    ]
+    try:
+        response = client.chat.completions.create(
+            model=model, messages=messages, temperature=0.25,
+            response_format={"type": "json_object"}
+        )
+    except Exception as exc:
+        msg = str(exc).lower()
+        unsupported = any(x in msg for x in ("response_format", "json_object", "unsupported", "not support"))
+        if not unsupported:
+            raise
+        logger.warning("Provider rejected response_format; retrying without it.")
+        response = client.chat.completions.create(
+            model=model, messages=messages, temperature=0.25
+        )
+    content = response.choices[0].message.content if response.choices else ""
+    return normalize_study(parse_json_content(content), title)
+
+
+@app.get("/")
+def home():
+    return send_from_directory(BASE_DIR, "index.html")
+
+
+@app.get("/api/health")
+def health():
+    configured = bool(os.getenv("GROQ_API_KEY") or os.getenv("OPENAI_API_KEY"))
+    return jsonify({
+        "ok": True,
+        "service": "ذاكرتي",
+        "ai_configured": configured,
+        "provider": "Groq" if os.getenv("GROQ_API_KEY") else ("OpenAI" if os.getenv("OPENAI_API_KEY") else None),
+        "model": os.getenv("AI_MODEL") or (
+            "llama-3.3-70b-versatile" if os.getenv("GROQ_API_KEY") else None
+        )
+    })
+
+
+@app.post("/api/study")
+def study():
+    try:
+        title = (request.form.get("title") or "").strip()[:180]
+        pasted = (request.form.get("text") or "").strip()
+        uploaded = request.files.get("file")
+        extracted = extract_text(uploaded) if uploaded and uploaded.filename else ""
+        lesson = "\n\n".join(part for part in (pasted, extracted) if part).strip()
+        if len(lesson) < 80:
+            return json_error("النص قصير جدًا. الصق المحاضرة أو ارفع ملفًا يحتوي على 80 حرفًا على الأقل.")
+        result = analyze_with_ai(lesson[:MAX_TEXT_CHARS], title)
+        return jsonify({"ok": True, "study": result})
+    except ValueError as exc:
+        return json_error(str(exc), 400)
+    except RuntimeError as exc:
+        return json_error(str(exc), 503)
+    except Exception as exc:
+        logger.exception("Study generation failed")
+        message = str(exc).lower()
+        if any(term in message for term in ("authentication", "invalid api key", "unauthorized", "401")):
+            return json_error("مفتاح API غير صحيح. راجع GROQ_API_KEY في Render.", 401)
+        if any(term in message for term in ("model", "not found", "404")):
+            return json_error("اسم النموذج غير متاح. تحقق من AI_MODEL في Render.", 502)
+        if any(term in message for term in ("rate limit", "429", "quota", "billing")):
+            return json_error("تم تجاوز حد الاستخدام لدى مزود الذكاء الاصطناعي. تحقق من حساب API.", 429)
+        return json_error("حدث خطأ أثناء التحليل. راجع Runtime Logs في Render.", 502)
+
+
+@app.errorhandler(413)
+def too_large(_error):
+    return json_error("حجم الملف أكبر من الحد المسموح (20 ميغابايت).", 413)
+
+
+@app.errorhandler(404)
+def not_found(_error):
+    if request.path.startswith("/api/"):
+        return json_error("المسار المطلوب غير موجود. تحقق من نشر آخر نسخة.", 404)
+    return "الصفحة غير موجودة", 404
+
+
+@app.errorhandler(500)
+def internal_error(_error):
+    logger.exception("Unhandled server error")
+    if request.path.startswith("/api/"):
+        return json_error("حدث خطأ داخلي في الخادم.", 500)
+    return "حدث خطأ داخلي في الخادم", 500
+
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=int(os.getenv("PORT", "5000")), debug=False)
